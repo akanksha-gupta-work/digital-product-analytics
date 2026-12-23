@@ -228,6 +228,7 @@ Documented differences:
 ## Author
 
 **Akanksha Gupta**
+
 MBA (Sales and Marketing) · ISB Advanced Management Programme in Business Analytics (in progress)
 
 [LinkedIn](https://www.linkedin.com/in/akanksha-gupta-255842270/) · [Email](mailto:akanshagupta09876@gmail.com)
