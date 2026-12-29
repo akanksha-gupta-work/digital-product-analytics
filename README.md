@@ -56,7 +56,8 @@ Digital_Product_Analytics/
 │   └── 02_Dashboard_Tables/
 │       ├── 01_create_daily_performance.sql
 │       ├── 02_create_dashboard_tables.sql  # Creates the other 10 Power BI tables
-│       └── 60_Customer_Definition_Check.sql
+│       ├── 60_Customer_Definition_Check.sql
+│       └── 61_Referral_Source_Check.sql
 ├── Notebooks/
 │   └── Digital_Product_Analytics_Analysis_Final.ipynb
 ├── PowerBI/
@@ -127,7 +128,7 @@ Superseded queries that were found to give incorrect results were replaced by co
 - **Weekdays convert better than weekends:** Friday 1.47% and Monday 1.46%, against 0.80% on Saturday.
 
 **Acquisition**
-- **Referral is the most valuable channel.** It produced $717,600 (about 40% of revenue) from about 12% of sessions, converting at 5.08%.
+- **Referral looks like the top channel, but the label is misleading.** It is credited with $717,600 (about 40% of revenue) from about 12% of sessions. A source breakdown showed that about 95% of that revenue has no referring site recorded (source "(direct)"), and most of the rest comes from Google's own domains. Only about $6K comes from a clearly external site, so the revenue cannot be credited to referral websites.
 - **Social brings volume, not buyers:** 226,117 sessions converting at 0.05%.
 - **Desktop converts about 4 times better than mobile** (1.58% vs 0.41%; tablet 0.55%).
 - **The United States generates about 93% of revenue.**
@@ -157,7 +158,7 @@ For the full analysis with evidence and caveats, see [Business Findings](Documen
 
 1. **Review the step after sign-in.** About 70% of sessions leave between Sign in and Your info. Look at what this step asks for and test a simpler form or guest checkout.
 2. **Investigate mobile checkout.** Mobile converts at about a quarter of the desktop rate. Usability testing of the mobile purchase flow is the first step.
-3. **Verify referral traffic before investing in it.** Referral may include internal sources. Check the source breakdown before treating it as a marketing result.
+3. **Fix channel attribution before using it for budget decisions.** About 95% of revenue labelled Referral has no referring site recorded, so channel-level revenue should not guide marketing spend until the labelling is understood.
 4. **Judge social by conversions, not sessions.** Social drives large traffic with almost no purchases.
 5. **Focus on retaining repeat buyers.** A small group of frequent customers brings a large share of revenue, so a retention programme could protect it.
 6. **Use the average baseline for short-term planning** until more history is available, and re-test forecasting models as data grows.
@@ -202,6 +203,7 @@ Documented differences:
 - **Transactions:** 12,115 is the sum of recorded transactions; there are 11,552 distinct transaction IDs. The project uses 12,115 consistently.
 - **Revenue:** session-level revenue is $1,780,149; product-level revenue is $1,742,047 (2.14% lower) because product revenue excludes order-level amounts.
 - **Customers:** purchase frequency counts users with at least one transaction (10,022); value segments and revenue concentration count users with revenue above zero (9,996). The 26-user difference is users with a recorded transaction but no revenue, confirmed with a dedicated check query.
+- **Referral channel:** about 95% of revenue labelled Referral ($678,848 of $717,600) has its source recorded as "(direct)", and most of the remainder comes from Google-owned domains. Checked with `61_Referral_Source_Check.sql`.
 
 ---
 

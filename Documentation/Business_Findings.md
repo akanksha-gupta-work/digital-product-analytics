@@ -13,7 +13,7 @@ This document explains what the analysis found, the evidence behind each finding
 The store had **903,653 sessions** and **$1,780,149 in revenue**, but only **1.28% of sessions converted**. The analysis points to three areas where revenue is won or lost:
 
 1. **Checkout loses most buyers right after sign-in.** About 70% of sessions that reach Sign in never reach the next step. Once shoppers get past it, nearly all of them finish.
-2. **Value is concentrated in a few channels and customers.** Referral brings 40% of revenue from 12% of sessions. The top 20% of customers bring 76% of revenue, and 98.6% of users never buy.
+2. **Value is concentrated in a few customers.** The top 20% of customers bring 76% of revenue, and 98.6% of users never buy. The channel that appears most valuable, Referral, turned out to be mostly a labelling effect (see section 2).
 3. **Mobile and social traffic rarely convert.** Desktop converts about four times better than mobile, and social brings a quarter of all sessions but less than 0.5% of revenue.
 
 A simple forecasting test also showed that, on this data, the historical average predicts monthly revenue better than a trend model.
@@ -54,12 +54,24 @@ A simple forecasting test also showed that, on this data, the historical average
 
 | Channel | Share of sessions | Share of revenue | Conversion rate |
 |---|---|---|---|
-| Referral | 11.6% | 40.3% | 5.08% |
+| Referral* | 11.6% | 40.3% | 5.08% |
 | Direct | 15.8% | 28.0% | 1.44% |
 | Organic Search | 42.2% | 21.2% | 0.90% |
 | Social | 25.0% | 0.5% | 0.05% |
 
-- **Referral** is the most valuable channel by far: $717,600 in revenue, converting at 5.08%.
+*Mostly a labelling effect; see the source breakdown below.
+
+- **Referral appears to be the most valuable channel** ($717,600 in revenue, converting at 5.08%), **but a source breakdown changes the picture:**
+
+| Source within Referral | Revenue | Share of referral revenue |
+|---|---|---|
+| (direct) | $678,848 | ~95% |
+| mail.google.com | $24,831 | ~3.5% |
+| dealspotr.com | $5,874 | ~0.8% |
+| sites.google.com | $5,212 | ~0.7% |
+| connect.googleforwork.com | $422 | ~0.1% |
+
+  About 95% of referral revenue has no referring site recorded, most of the rest comes from Google's own domains, and only about $6K comes from a clearly external site. The 40% is real as the data labels it, but it cannot be credited to referral websites.
 - **Social** brings a quarter of all sessions (226,117) but only $8,397 in revenue.
 - **Desktop converts at 1.58%**, against 0.55% on tablet and 0.41% on mobile.
 - The **United States** accounts for about 93% of revenue ($1.66M).
@@ -67,13 +79,15 @@ A simple forecasting test also showed that, on this data, the historical average
 **Why it matters:** Judging channels by traffic would rank Organic Search and Social highest. Judging them by revenue and conversion gives a very different order.
 
 **Recommendations**
-1. **Verify referral traffic before investing in it.** Referral may include internal or partner sources. Check the source breakdown first.
+1. **Fix channel attribution before using it for budget decisions.** Understand why sessions with no referring site are labelled Referral, and separate internal Google traffic, before comparing channel performance.
 2. **Evaluate social by conversions and revenue, not sessions.** Its current traffic produces almost no purchases.
 3. **Investigate the mobile purchase experience** with usability testing, since mobile converts at about a quarter of the desktop rate.
 
-**Caveat:** Device and channel differences may partly reflect who uses each one (for example, buyers may research on mobile and buy on desktop). The data shows the gap, not its cause.
+**Caveats**
+- The data does not show why these sessions are labelled Referral with a "(direct)" source; this needs checking against how the dataset assigns channels.
+- Device and channel differences may partly reflect who uses each one (for example, buyers may research on mobile and buy on desktop). The data shows the gap, not its cause.
 
-*Evidence: Acquisition page; queries 57 (channel and device) and 59 (country).*
+*Evidence: Acquisition page; queries 57 (channel and device) and 59 (country); `61_Referral_Source_Check.sql` (referral source breakdown).*
 
 ---
 
@@ -165,7 +179,7 @@ A simple forecasting test also showed that, on this data, the historical average
 | 1 | Simplify the sign-in step or add guest checkout | Share of sessions moving from Sign in to Your info |
 | 2 | Investigate and improve mobile checkout | Mobile conversion rate |
 | 3 | Build a repeat-purchase and retention programme | Repeat purchase rate; revenue from repeat customers |
-| 4 | Verify referral sources, then invest where justified | Revenue and conversion by verified source |
+| 4 | Fix channel attribution before channel budget decisions | Share of channel revenue with an identifiable source |
 | 5 | Re-evaluate social spend on conversions and revenue | Social conversion rate and revenue per session |
 | 6 | Plan with the average baseline; re-test forecasts as data grows | Forecast error (MAPE) on new months |
 
